@@ -18,9 +18,7 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String firstName;
-
-    private String lastName;
+    private String name;
 
     @Column(unique = true)
     private String document;
@@ -28,12 +26,12 @@ public class User {
     @Column(unique = true)
     private String email;
 
-
+    @Column
     private String password;
 
     @Enumerated(EnumType.STRING)
     private UserType userType;
 
-    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
-    private Account account;
+//    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+//    private Account account;
 }
